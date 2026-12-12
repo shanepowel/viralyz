@@ -109,10 +109,37 @@ export type CreditPack = {
 };
 
 /**
- * Self-serve credit packs. Empty until payments are live: the pricing page
- * then shows the free card and a "talk to us" card instead of invented prices.
+ * Self-serve credit packs, bought on the app's Account page through Stripe.
+ * Priced at what a credit costs the platform plus 75%: the app works the
+ * prices out in shanepowel/viralyzapp src/lib/pricing.ts, and these are
+ * copied from it. Change them there first.
+ *
+ * The pricing page only shows them while `flags.paymentsLive` is true.
+ * Turn that on (NEXT_PUBLIC_PAYMENTS_LIVE=true) once Stripe keys are set in the app.
  */
-export const creditPacks: CreditPack[] = [];
+export const creditPacks: CreditPack[] = [
+  {
+    name: "Starter",
+    credits: 50,
+    pricePence: 405,
+    description: "Enough for a few product launches across every placement.",
+    href: `${appRoutes.account}#credits`,
+  },
+  {
+    name: "Growth",
+    credits: 200,
+    pricePence: 1510,
+    description: "For sellers testing new angles every week.",
+    href: `${appRoutes.account}#credits`,
+  },
+  {
+    name: "Scale",
+    credits: 1000,
+    pricePence: 7402,
+    description: "For catalogues and agencies running many products.",
+    href: `${appRoutes.account}#credits`,
+  },
+];
 
 /** How prices are quoted, e.g. "inc. VAT". null until confirmed. */
 export const vatNote: string | null = null;
