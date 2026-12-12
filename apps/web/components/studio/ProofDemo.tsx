@@ -3,15 +3,22 @@
 import { useState } from "react";
 import { RoveAd } from "@/components/studio/ExampleAds";
 import { cn } from "@/lib/cn";
+import { preflightChecks } from "@/lib/site";
+
+const SAFE_ZONE_RULE = preflightChecks.findIndex((c) => c.name === "Safe zone") + 1;
 
 type View = "feed" | "artboard";
 
 const CHECKS = [
-  { rule: "1", name: "Contrast", reading: "6.0:1" },
-  { rule: "3", name: "Aspect ratio", reading: "9:16" },
-  { rule: "4", name: "Characters", reading: "18 of 40" },
-  { rule: "5", name: "Policy", reading: "no claims" },
+  { name: "Contrast", reading: "6.0:1" },
+  { name: "Text area", reading: "18%" },
+  { name: "Aspect ratio", reading: "9:16" },
+  { name: "Characters", reading: "18 of 40" },
+  { name: "Policy", reading: "no claims" },
 ] as const;
+
+/** Joins the list, in the app's order, once the fix moves the button inside. */
+const SAFE_ZONE_FIXED = { name: "Safe zone", reading: "inside" } as const;
 
 function Tick() {
   return (
@@ -125,7 +132,7 @@ export function ProofDemo({ className }: { className?: string }) {
                   1
                 </span>
                 <div>
-                  <p className="kicker m-0">Rule 2 / Safe zone</p>
+                  <p className="kicker m-0">Rule {SAFE_ZONE_RULE} / Safe zone</p>
                   <p className="margin-note m-0 mt-1">
                     The button sits under the reply bar. On a phone, nobody can see it or tap it.
                   </p>
@@ -135,15 +142,7 @@ export function ProofDemo({ className }: { className?: string }) {
           )}
 
           <ul className="m-0 mt-4 list-none border-t border-rule p-0">
-            {fixed ? (
-              <li className="flex items-center justify-between gap-3 border-b border-line py-2 text-[14px]">
-                <span className="flex items-center gap-2">
-                  <Tick /> Safe zone
-                </span>
-                <span className="font-mono text-[12px] text-muted">inside</span>
-              </li>
-            ) : null}
-            {CHECKS.map((c) => (
+            {(fixed ? [...CHECKS.slice(0, 2), SAFE_ZONE_FIXED, ...CHECKS.slice(2)] : CHECKS).map((c) => (
               <li key={c.name} className="flex items-center justify-between gap-3 border-b border-line py-2 text-[14px]">
                 <span className="flex items-center gap-2">
                   <Tick /> {c.name}

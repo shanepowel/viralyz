@@ -1,3 +1,4 @@
+/* global process */
 // Tells Bing (and other IndexNow engines) which URLs exist after a production build.
 // Usage: node scripts/indexnow.mjs <https://www.example.com> <key>
 // Never fails the build: any error is logged and the script exits 0.

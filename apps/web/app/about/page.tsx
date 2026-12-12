@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FinalCta } from "@/components/marketing/final-cta";
+import { FinalCtaBand } from "@/components/marketing/final-cta-band";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { pageMeta } from "@/lib/meta";
-import { COMPANY, CONTACT, routes } from "@/lib/site";
+import { COMPANY, CONTACT, routes, productFacts } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "About",
@@ -131,9 +131,9 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <FinalCta
+      <FinalCtaBand
         title="Generate your first variant"
-        subtitle="10 free credits on signup. No card required."
+        subtitle={`${productFacts.freeCredits} free credits on signup. No card required.`}
         cta="Start free"
         href={routes.signup}
       />

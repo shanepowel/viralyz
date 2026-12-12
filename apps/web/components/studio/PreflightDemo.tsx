@@ -8,6 +8,7 @@ import {
 /** Example checks for the fictional Rove story ad. Illustrative, not real output. */
 export const ROVE_CHECKS: PreflightCheck[] = [
   { name: "Contrast", state: "pass", value: "6.0:1" },
+  { name: "Text area", state: "pass", value: "18%" },
   {
     name: "Safe zone",
     state: "warn",

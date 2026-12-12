@@ -35,7 +35,7 @@ function Tile({
   );
 }
 
-/** The six pre-flight checks, each with a small drawn example. */
+/** Every pre-flight check, in the app's order, each with a small drawn example. */
 export function PreflightChecksGrid() {
   const limit = productFacts.primaryTextMax;
   return (
@@ -52,6 +52,20 @@ export function PreflightChecksGrid() {
           <span className="font-display text-[52px] text-[#2A0E04]">Aa</span>
         </div>
         <CheckChip state="pass" value="6.0:1" size="md" surface="card" className="border border-line px-3 py-1.5 text-sm" />
+      </Tile>
+      <Tile
+        name="Text area"
+        kind="Rule"
+        body={`Flags an ad whose text covers more than ${productFacts.textAreaMax} of the image.`}
+      >
+        <div
+          className="relative aspect-[4/5] h-full overflow-hidden rounded-inner border-2 border-ink bg-card"
+          aria-hidden="true"
+        >
+          <div className="absolute inset-x-[12%] top-[12%] h-[14%] rounded-[3px] bg-ink" />
+          <div className="absolute inset-x-[12%] top-[32%] h-[6%] w-[52%] rounded-[3px] bg-muted" />
+        </div>
+        <CheckChip state="pass" value="18%" size="md" surface="card" className="border border-line px-3 py-1.5 text-sm" />
       </Tile>
       <Tile
         name="Safe zone"
@@ -112,7 +126,7 @@ export function PreflightChecksGrid() {
       <Tile
         name="Policy"
         kind="Rule set"
-        body="Flags health claims and personal-attribute language that gets ads rejected."
+        body="Flags health, income and before-and-after claims, and personal-attribute language, that get ads rejected."
       >
         <div className="flex w-full max-w-[300px] flex-col gap-2.5 rounded-[14px] border border-line bg-card p-4">
           <p className="m-0 font-display text-[22px]">

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FinalCta } from "@/components/marketing/final-cta";
+import { FinalCtaBand } from "@/components/marketing/final-cta-band";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SafeZoneChecker } from "@/components/tools/SafeZoneChecker";
 import { liveTools } from "@/data/tools";
 import { pageMeta } from "@/lib/meta";
-import { productFacts, routes } from "@/lib/site";
+import { productFacts, routes, spell } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Free tools",
@@ -46,9 +46,9 @@ export default function ToolsPage() {
         <SafeZoneChecker />
       </Container>
 
-      <FinalCta
+      <FinalCtaBand
         title="These check one thing. Pre-flight checks the lot."
-        subtitle={`${productFacts.freeCredits} free credits. Every ad you make is measured against five rules before you spend on it.`}
+        subtitle={`${productFacts.freeCredits} free credits. Every ad you make is measured against ${spell(productFacts.preflightRules)} rules before you spend on it.`}
         cta="Check a full ad free"
         href={routes.signup}
       />

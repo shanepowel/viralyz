@@ -24,6 +24,3 @@ export const tools: ToolDef[] = [
 
 export const liveTools = () => tools.filter((t) => t.live);
 
-export function getTool(slug: string) {
-  return tools.find((t) => t.slug === slug);
-}

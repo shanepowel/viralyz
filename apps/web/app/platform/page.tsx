@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { FinalCta } from "@/components/marketing/final-cta";
+import { FinalCtaBand } from "@/components/marketing/final-cta-band";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { SanityImage } from "@/components/media/SanityImage";
 import { MuxVideo } from "@/components/media/MuxVideo";
@@ -14,7 +14,7 @@ import { features as staticFeatures } from "@/data/features";
 import { cn } from "@/lib/cn";
 import { flags } from "@/lib/flags";
 import { pageMeta } from "@/lib/meta";
-import { routes } from "@/lib/site";
+import { routes, productFacts } from "@/lib/site";
 import { fetchSanity } from "@/sanity/lib/fetch";
 import { FEATURES_QUERY } from "@/sanity/lib/queries";
 import { PlatformRail } from "@/components/marketing/platform-rail";
@@ -243,9 +243,9 @@ export default async function PlatformPage() {
         </Container>
       </Section>
 
-      <FinalCta
+      <FinalCtaBand
         title="Start generating free"
-        subtitle="10 free credits on signup. No card required."
+        subtitle={`${productFacts.freeCredits} free credits on signup. No card required.`}
       />
     </MarketingShell>
   );

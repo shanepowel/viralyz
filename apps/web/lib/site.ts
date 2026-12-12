@@ -62,12 +62,20 @@ export const stats = {
   calibrationRho: null as string | null,
 } as const;
 
-/** Product-truth stats band for the homepage (structural facts, not usage claims). */
-export const productStats = [
-  { value: "4", label: "Ad placements supported" },
-  { value: "6", label: "Checks on every ad: five rules and one estimate" },
-  { value: "10", label: "Free credits on signup" },
-  { value: "20", label: "Matched ads to unlock calibration" },
+/**
+ * The checks the app runs on every variant, in its order. Keep in step with
+ * shanepowel/viralyzapp `src/lib/preflight/index.ts` (runPreflight).
+ */
+export const preflightChecks = [
+  { name: "Contrast", kind: "rule" },
+  { name: "Text area", kind: "rule" },
+  { name: "Safe zone", kind: "rule" },
+  { name: "Aspect ratio", kind: "rule" },
+  { name: "Character limits", kind: "rule" },
+  // The app reports policy as four rows (health, income, before/after,
+  // personal attribute); the site counts them as one rule set.
+  { name: "Policy", kind: "rule" },
+  { name: "Hook strength", kind: "estimate" },
 ] as const;
 
 /**
@@ -83,13 +91,25 @@ export const productFacts = {
   creditsPerVariant: 1,
   /** Matched ads needed before Results shows a calibration reading. */
   calibrationThreshold: 20,
-  /** Number of pre-flight checks shown per variant (five rules + hook estimate). */
-  preflightChecks: 6,
+  /** Measured pre-flight rules per variant (everything in preflightChecks but the estimate). */
+  preflightRules: preflightChecks.filter((c) => c.kind === "rule").length,
+  /** All pre-flight checks shown per variant: the rules plus the hook estimate. */
+  preflightChecks: preflightChecks.length,
   /** Minimum text contrast (WCAG AA, normal text) the contrast check enforces. */
   contrastMin: "4.5:1",
+  /** Most of the canvas text may cover before the text-area check flags it. */
+  textAreaMax: "35%",
   /** Meta feed/Stories primary-text limit the character check warns at. */
   primaryTextMax: 125,
 } as const;
+
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+/** Spells out small counts for copy ("seven checks"); larger numbers stay digits. */
+export function spell(n: number, capital = false): string {
+  const word = NUMBER_WORDS[n] ?? String(n);
+  return capital ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+}
 
 /** Placements the app generates and checks for (viralyzapp lib/preflight/placements). */
 export const placements = [
@@ -97,6 +117,17 @@ export const placements = [
   "Meta feed 1:1",
   "Stories 9:16",
   "TikTok 9:16",
+] as const;
+
+/** Product-truth stats band for /for-sellers (structural facts, not usage claims). */
+export const productStats = [
+  { value: String(placements.length), label: "Ad placements supported" },
+  {
+    value: String(productFacts.preflightChecks),
+    label: `Checks on every ad: ${spell(productFacts.preflightRules)} rules and one estimate`,
+  },
+  { value: String(productFacts.freeCredits), label: "Free credits on signup" },
+  { value: String(productFacts.calibrationThreshold), label: "Matched ads to unlock calibration" },
 ] as const;
 
 export type CreditPack = {

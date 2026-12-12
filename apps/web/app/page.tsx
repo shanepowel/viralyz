@@ -23,6 +23,7 @@ import {
   calibration,
   placements,
   productFacts,
+  spell,
   routes,
   SITE_URL,
 } from "@/lib/site";
@@ -32,7 +33,7 @@ import { PAGE_QUERY } from "@/sanity/lib/queries";
 export const metadata: Metadata = pageMeta({
   title: "Make the ad. Check it. Then spend on it.",
   description:
-    "Viralyz generates on-brand ad variants for every placement and checks each one for contrast, safe zones, ratio, copy length, policy and hook before you put budget behind it.",
+    "Viralyz generates on-brand ad variants for every placement and checks each one for contrast, text area, safe zones, ratio, copy length, policy and hook before you put budget behind it.",
   path: routes.home,
 });
 
@@ -50,12 +51,12 @@ const LOOP = [
   {
     title: "Studio",
     href: "/platform/studio",
-    body: "Make a batch across placements and angles. One credit per ad.",
+    body: `Make a batch across placements and angles. ${spell(productFacts.creditsPerVariant, true)} credit per ad.`,
   },
   {
     title: "Pre-flight",
     href: "/platform/pre-flight",
-    body: "Five measured rules and one estimate on every ad, marked on the proof.",
+    body: `${spell(productFacts.preflightRules, true)} measured rules and one estimate on every ad, marked on the proof.`,
   },
   {
     title: "Results",

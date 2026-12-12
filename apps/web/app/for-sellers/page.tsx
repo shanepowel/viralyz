@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FinalCta } from "@/components/marketing/final-cta";
+import { FinalCtaBand } from "@/components/marketing/final-cta-band";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { pageMeta } from "@/lib/meta";
-import { productStats, routes } from "@/lib/site";
+import { productStats, routes, productFacts } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "For sellers",
@@ -31,7 +31,7 @@ const STEPS = [
   {
     n: "04",
     title: "Pre-flight",
-    body: "Every variant is checked for contrast, safe zone, aspect ratio, character limits, and policy issues before you ever see it.",
+    body: "Every variant is checked for contrast, text area, safe zone, aspect ratio, character limits and policy issues before you ever see it.",
   },
   {
     n: "05",
@@ -58,7 +58,7 @@ export default function ForBrandsPage() {
           </p>
           <div className="hero-actions" style={{ marginTop: 28 }}>
             <a href={routes.signup} className="btn btn-primary">
-              Start free with 10 credits
+              Start free with {productFacts.freeCredits} credits
             </a>
             <Link href="#how-it-works" className="btn btn-ghost">
               See how it works
@@ -102,7 +102,7 @@ export default function ForBrandsPage() {
           </div>
           <div className="hero-actions" style={{ marginTop: 28 }}>
             <a href={routes.signup} className="btn btn-primary">
-              Start free with 10 credits
+              Start free with {productFacts.freeCredits} credits
             </a>
             <Link href={routes.contact} className="btn btn-ghost">
               Talk to sales
@@ -111,10 +111,10 @@ export default function ForBrandsPage() {
         </div>
       </section>
 
-      <FinalCta
+      <FinalCtaBand
         title="Ready to generate your first variant?"
-        subtitle="10 free credits on signup. No card required."
-        cta="Start free with 10 credits"
+        subtitle={`${productFacts.freeCredits} free credits on signup. No card required.`}
+        cta={`Start free with ${productFacts.freeCredits} credits`}
         href={routes.signup}
       />
     </MarketingShell>

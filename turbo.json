@@ -44,5 +44,8 @@
     "SANITY_HOME",
     "SANITY_REVALIDATE_SECRET",
     "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
+  ],
+  "globalPassThroughEnv": [
+    "VERCEL_ENV"
   ]
 }
