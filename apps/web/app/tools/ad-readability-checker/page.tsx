@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FinalCta } from "@/components/marketing/final-cta";
+import { FinalCtaBand } from "@/components/marketing/final-cta-band";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ReadabilityChecker } from "@/components/tools/ReadabilityChecker";
 import { pageMeta } from "@/lib/meta";
-import { routes } from "@/lib/site";
+import { productFacts, routes, spell } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Ad readability checker",
@@ -27,9 +27,9 @@ export default function Page() {
         <SectionHeader as="h1" eyebrow="Free tool" title="Ad readability checker" lede="Get the contrast ratio for your text, and see your ad at the size people see it in a feed." />
         <ReadabilityChecker />
       </Container>
-      <FinalCta
-        title="Contrast is one rule of five."
-        subtitle="Viralyz runs this and four other rules on every ad it makes, and marks what must change."
+      <FinalCtaBand
+        title={`Contrast is one rule of ${spell(productFacts.preflightRules)}.`}
+        subtitle={`Viralyz runs this and the other ${spell(productFacts.preflightRules - 1)} rules on every ad it makes, and marks what must change.`}
         cta="Check a full ad free"
         href={routes.signup}
       />

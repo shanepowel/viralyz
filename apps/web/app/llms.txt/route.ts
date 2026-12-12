@@ -1,6 +1,6 @@
 import { features } from "@/data/features";
 import { liveTools } from "@/data/tools";
-import { COMPANY, CONTACT, SITE_URL, placements, productFacts } from "@/lib/site";
+import { COMPANY, CONTACT, SITE_URL, placements, preflightChecks, productFacts, spell } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -18,7 +18,7 @@ export function GET() {
     "",
     "## Facts",
     `- Placements: ${placements.join(", ")}.`,
-    `- Checks on every ad: ${productFacts.preflightChecks} (five measured rules: contrast, safe zone, aspect ratio, character limits, policy; and one AI estimate of hook strength).`,
+    `- Checks on every ad: ${productFacts.preflightChecks} (${spell(productFacts.preflightRules)} measured rules: ${preflightChecks.filter((c) => c.kind === "rule").map((c) => c.name.toLowerCase()).join(", ")}, where policy covers health, income, before-and-after and personal-attribute claims; and one AI estimate of hook strength).`,
     `- Minimum text contrast enforced: ${productFacts.contrastMin}.`,
     `- Pricing: credits, no subscription. ${productFacts.freeCredits} free credits on signup. ${productFacts.creditsPerVariant} credit makes and checks one ad.`,
     `- Results shows no trend until ${productFacts.calibrationThreshold} ads are matched to real spend.`,

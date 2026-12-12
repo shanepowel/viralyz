@@ -68,10 +68,10 @@ export const features: Feature[] = [
     name: "Pre-flight",
     tagline: "Catch what would get an ad rejected or ignored, before you spend.",
     description:
-      "Every ad is measured for contrast, safe zone, aspect ratio and character limits, checked against health and personal-attribute policy rules, and given an AI estimate of hook strength, before it is shown to you.",
+      "Every ad is measured for contrast, text area, safe zone, aspect ratio and character limits, checked against policy rules for health, income, before-and-after and personal-attribute claims, and given an AI estimate of hook strength, before it is shown to you.",
     bullets: [
-      "Computed checks: contrast, safe zone, aspect ratio, character limits",
-      "Policy rules for health and personal-attribute claims",
+      "Computed checks: contrast, text area, safe zone, aspect ratio, character limits",
+      "Policy rules for health, income, before-and-after and personal-attribute claims",
       "A headline number only appears once enough checks have actually scored. Never a guess",
     ],
     appHref: appRoutes.studio,

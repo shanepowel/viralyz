@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { FinalCta } from "@/components/marketing/final-cta";
+import { FinalCtaBand } from "@/components/marketing/final-cta-band";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { changelog } from "@/data/changelog";
 import { formatPostDate } from "@/lib/blog";
 import { pageMeta } from "@/lib/meta";
-import { routes } from "@/lib/site";
+import { routes, productFacts, spell } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Changelog",
@@ -44,7 +44,7 @@ export default function ChangelogPage() {
           ))}
         </ol>
       </Container>
-      <FinalCta title="See it for yourself." subtitle="10 free credits. One credit per ad." tone="panel" />
+      <FinalCtaBand title="See it for yourself." subtitle={`${productFacts.freeCredits} free credits. ${spell(productFacts.creditsPerVariant, true)} credit per ad.`} tone="panel" />
     </MarketingShell>
   );
 }

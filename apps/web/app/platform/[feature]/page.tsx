@@ -21,7 +21,7 @@ import { DotPanel } from "@/components/ui/DotPanel";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { features as staticFeatures, getFeature } from "@/data/features";
 import { pageMeta } from "@/lib/meta";
-import { productFacts, routes } from "@/lib/site";
+import { productFacts, routes, spell } from "@/lib/site";
 import { cleanSlug, fetchSanity } from "@/sanity/lib/fetch";
 import { FEATURE_QUERY, FEATURE_SLUGS_QUERY } from "@/sanity/lib/queries";
 
@@ -41,7 +41,7 @@ type FeatureDoc = {
 /** Page-specific copy from the Studio design; other steps use their feature copy. */
 const PREFLIGHT_HERO = {
   title: "Every variant checked before it gets a penny",
-  lede: "Six checks run the moment a variant is generated. You see what passed, what will cost you reach, and the one-click fix, before you open Ads Manager.",
+  lede: `${spell(productFacts.preflightChecks, true)} checks run the moment a variant is generated. You see what passed, what will cost you reach, and the one-click fix, before you open Ads Manager.`,
 };
 
 export async function generateStaticParams() {
@@ -138,7 +138,7 @@ export default async function FeaturePage({ params }: { params: Params }) {
             size="lg"
             variant="secondary"
           >
-            {isPreflight ? "See the six checks" : "What you get"}
+            {isPreflight ? `See the ${spell(productFacts.preflightChecks)} checks` : "What you get"}
           </ButtonLink>
         </div>
       </Container>
@@ -187,8 +187,8 @@ export default async function FeaturePage({ params }: { params: Params }) {
             className="flex flex-col items-stretch gap-9 py-24"
           >
             <SectionHeader
-              eyebrow="The six checks"
-              title="Five rules and one honest estimate"
+              eyebrow={`The ${spell(productFacts.preflightChecks)} checks`}
+              title={`${spell(productFacts.preflightRules, true)} rules and one honest estimate`}
               className="mb-0"
             />
             <PreflightChecksGrid />

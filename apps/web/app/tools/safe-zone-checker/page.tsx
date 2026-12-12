@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FinalCta } from "@/components/marketing/final-cta";
+import { FinalCtaBand } from "@/components/marketing/final-cta-band";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SafeZoneChecker } from "@/components/tools/SafeZoneChecker";
 import { pageMeta } from "@/lib/meta";
-import { routes } from "@/lib/site";
+import { productFacts, routes, spell } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Safe-zone checker",
@@ -27,9 +27,9 @@ export default function Page() {
         <SectionHeader as="h1" eyebrow="Free tool" title="Safe-zone checker" lede="Drop in a 9:16 ad and see what Meta Stories, Reels and TikTok will draw on top of it." />
         <SafeZoneChecker />
       </Container>
-      <FinalCta
-        title="The safe zone is one rule of five."
-        subtitle="Viralyz runs this and four other rules on every ad it makes, and marks what must change."
+      <FinalCtaBand
+        title={`The safe zone is one rule of ${spell(productFacts.preflightRules)}.`}
+        subtitle={`Viralyz runs this and the other ${spell(productFacts.preflightRules - 1)} rules on every ad it makes, and marks what must change.`}
         cta="Check a full ad free"
         href={routes.signup}
       />

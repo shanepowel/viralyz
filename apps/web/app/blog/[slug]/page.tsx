@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { formatPostDate, getPostBySlug, PLACEHOLDER_POSTS } from "@/lib/blog";
 import { pageMeta } from "@/lib/meta";
-import { routes, SITE_URL } from "@/lib/site";
+import { routes, SITE_URL, productFacts, spell } from "@/lib/site";
 import { cleanSlug, fetchSanity } from "@/sanity/lib/fetch";
 import { POST_QUERY, POST_SLUGS_QUERY } from "@/sanity/lib/queries";
 
@@ -159,7 +159,7 @@ export default async function BlogPostPage({
         </Container>
         <FinalCtaBand
           title="Check your next ad before it costs you."
-          subtitle="10 free credits. One credit makes and checks one ad."
+          subtitle={`${productFacts.freeCredits} free credits. ${spell(productFacts.creditsPerVariant, true)} credit makes and checks one ad.`}
           cta="Start free"
         />
       </MarketingShell>
@@ -218,7 +218,7 @@ export default async function BlogPostPage({
       </Container>
       <FinalCtaBand
         title="Check your next ad before it costs you."
-        subtitle="10 free credits on signup. No card required."
+        subtitle={`${productFacts.freeCredits} free credits on signup. No card required.`}
         cta="Start free"
       />
     </MarketingShell>
