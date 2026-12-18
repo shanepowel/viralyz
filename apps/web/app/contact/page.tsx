@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/meta";
 import { routes } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact",
+  title: "Contact the Viralyz team",
   description:
     "Questions, ideas, press, partnerships or problems. We reply within one working day.",
   path: routes.contact,

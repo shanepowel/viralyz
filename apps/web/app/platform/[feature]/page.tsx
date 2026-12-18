@@ -84,7 +84,10 @@ export async function generateMetadata({
   const f = getFeature(slug);
   if (!f) return {};
   return pageMeta({
-    title: f.name,
+    title: (() => {
+      const t = `${f.name}: ${f.tagline.replace(/\.$/, "")}`;
+      return t.length <= 55 ? t : `${f.name} for ad creative`;
+    })(),
     description: f.tagline,
     path: `/platform/${f.slug}`,
   });

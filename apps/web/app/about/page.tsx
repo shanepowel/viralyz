@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/meta";
 import { COMPANY, CONTACT, routes } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "About",
+  title: "About: why we built an ad pre-flight tool",
   description:
     "Sellers deserve to know, not guess. Viralyz is a Digiteq company building ad creative that's checked before you spend.",
   path: routes.about,

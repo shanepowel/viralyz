@@ -30,7 +30,7 @@ const LOCAL_SHOTS: Record<string, { src: string; alt: string } | undefined> = Ob
 );
 
 export const metadata: Metadata = pageMeta({
-  title: "Platform",
+  title: "Platform: discover, generate and check ad creative",
   description:
     "Discover what's working, confirm your brand, generate variants, pre-flight them, and see what the data says. Five steps, one product.",
   path: routes.platform,
