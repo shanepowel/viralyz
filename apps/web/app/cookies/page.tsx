@@ -33,8 +33,10 @@ export default async function CookiesPage() {
         fallback={
           <div className="prose-vz space-y-4">
             <p>
-              We use Plausible Analytics, which is cookieless. Essential cookies
-              keep you signed in on the product app.
+              Essential cookies keep you signed in on the product app. If you
+              allow analytics in the cookie banner, we use Google Analytics
+              cookies to see which pages help people. Nothing from Google loads
+              until you allow it.
             </p>
           </div>
         }
