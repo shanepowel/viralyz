@@ -29,9 +29,34 @@ function writeConsent(v: Consent) {
   }
 }
 
+/** GA4 property 'Viralyz' (shane.w.powell account). Public ID, not a secret. */
+const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || "G-CSRBV4PZ6N").trim();
+
 function loadConsented(consent: Consent) {
-  // Inject analytics / marketing tags only after matching consent.
-  void consent;
+  // Inject analytics tags only after matching consent.
+  if (!consent.analytics || !GA_ID) return;
+  const w = window as unknown as {
+    dataLayer: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  };
+  if (w.gtag) return;
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    w.dataLayer.push(arguments);
+  };
+  w.gtag("js", new Date());
+  w.gtag("consent", "default", {
+    analytics_storage: "granted",
+    ad_storage: consent.marketing ? "granted" : "denied",
+    ad_user_data: consent.marketing ? "granted" : "denied",
+    ad_personalization: consent.marketing ? "granted" : "denied",
+  });
+  w.gtag("config", GA_ID);
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(s);
 }
 
 export function CookieBanner() {
