@@ -30,7 +30,7 @@ import { fetchSanity } from "@/sanity/lib/fetch";
 import { PAGE_QUERY } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = pageMeta({
-  title: "Make the ad. Check it. Then spend on it.",
+  title: "Viralyz | Make the ad. Check it. Then spend on it.",
   description:
     "Viralyz generates on-brand ad variants for every placement and checks each one for contrast, safe zones, ratio, copy length, policy and hook before you put budget behind it.",
   path: routes.home,

@@ -18,7 +18,7 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Pricing",
+  title: "Pricing for ad creative and pre-flight checks",
   description:
     "Viralyz runs on credits. Start free, top up when you need more, and never pay for a month you didn't use.",
   path: routes.pricing,

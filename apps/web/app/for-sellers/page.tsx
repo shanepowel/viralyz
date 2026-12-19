@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/meta";
 import { productStats, routes } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "For sellers",
+  title: "Ad creative for online sellers",
   description:
     "Discover what's working, confirm your brand once, generate on-brand ad variants, and know they'll pass before you spend a penny on them.",
   path: routes.forBrands,

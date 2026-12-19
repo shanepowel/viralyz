@@ -17,7 +17,7 @@ import {
 import { listPosts, BLOG_CATEGORIES, formatPostDate } from "@/lib/blog";
 
 export const metadata: Metadata = pageMeta({
-  title: "Notes",
+  title: "Notes on ad creative and paid social",
   description:
     "Ad creative that survives spend: checks, teardowns and what the data says.",
   path: routes.blog,

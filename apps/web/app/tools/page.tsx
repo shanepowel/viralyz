@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/meta";
 import { productFacts, routes } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Free tools",
+  title: "Free tools for checking ad creative",
   description:
     "A safe-zone checker and an ad readability checker. They run in your browser, with no account and nothing uploaded.",
   path: routes.tools,

@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/meta";
 import { routes } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Changelog",
+  title: "Changelog: what has shipped and when",
   description: "What has shipped in Viralyz, with dates.",
   path: routes.changelog,
 });

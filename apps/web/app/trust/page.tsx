@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/meta";
 import { CONTACT, routes } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Trust & data",
+  title: "Trust and how we handle your data",
   description:
     "How Viralyz handles platform data, exports, deletion, and hosting.",
   path: routes.trust,
